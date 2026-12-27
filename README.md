@@ -77,7 +77,8 @@ pc supply open -p //pub/svc/commerce/digikey:digikey :mcu
 
 opens digikey.com's search for the part, by DigiKey's number or its manufacturer's, in the browser
 `pc login` uses. **Find in...** on a part in PartCAD's editor extension does the same. Without a
-part, digikey.com itself opens. This takes no API key, and needs a PartCAD newer than 0.10.152.
+part, digikey.com itself opens. This takes no API key, and needs a PartCAD that has
+`pc supply open`.
 
 ## How DigiKey is asked
 
