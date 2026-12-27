@@ -6,7 +6,7 @@
 """DigiKey as a PartCAD store and catalogue, through DigiKey's Product Information API v4.
 
 One script serves both of the package's plugins: the store provider 'digikey'
-(PartCAD asks it 'avail' and 'quote') and the repository 'digikey_repo' behind
+(PartCAD asks it 'avail', 'quote' and 'open') and the repository 'digikey_repo' behind
 //pub/svc/commerce/digikey/products (PartCAD asks it 'get'). What the two
 answer is distributor.py's; what this says is how DigiKey is asked.
 
@@ -145,6 +145,8 @@ class DigiKey(d.Distributor):
     PACKAGE = "//pub/svc/commerce/digikey"
     STORE = "digikey"
     CATALOGUE = "digikey_repo"
+    # Takes DigiKey's numbers and manufacturers'.
+    SEARCH = WEB + "/en/products/result?keywords="
     CREDENTIALS = {"client_id": "DIGIKEY_CLIENT_ID", "client_secret": "DIGIKEY_CLIENT_SECRET"}
     LOGIN_INSTRUCTIONS = (
         "DigiKey's API takes the Client ID and Client Secret of an application of your own, and is free. Sign in "
@@ -447,5 +449,5 @@ def category_ids(category):
 
 
 # Last, so that everything above is defined when PartCAD runs this.
-if __name__ in ("get", "login", "avail", "quote", "caps", "order"):
+if __name__ in ("get", "login", "avail", "quote", "caps", "order", "open"):
     output = d.run(DigiKey, __name__, globals().get("request") or {}, globals().get("partcad_login"))

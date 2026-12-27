@@ -71,6 +71,14 @@ suppliers:
   //pub/svc/commerce/digikey:digikey:
 ```
 
+```shell
+pc supply open -p //pub/svc/commerce/digikey:digikey :mcu
+```
+
+opens digikey.com's search for the part, by DigiKey's number or its manufacturer's, in the browser
+`pc login` uses. **Find in...** on a part in PartCAD's editor extension does the same. Without a
+part, digikey.com itself opens. This takes no API key, and needs a PartCAD newer than 0.10.152.
+
 ## How DigiKey is asked
 
 | What PartCAD asks | DigiKey API v4 |
@@ -144,7 +152,8 @@ manufacturer's part by the alias that suits the quantity needs a PartCAD that co
 with such aliases as bought; one that does not quotes it by its MPN instead. Not yet
 against DigiKey's or SnapMagic's own, for want of credentials: the tests answer DigiKey in the
 shapes of its Swagger and SnapMagic in the shapes its API answered without credentials. The
-first live run should confirm the media types DigiKey uses for model files.
+first live run should confirm the media types DigiKey uses for model files, and the address of
+digikey.com's search: the site answers no script, so it was not checked from one.
 
 ## Tests
 
