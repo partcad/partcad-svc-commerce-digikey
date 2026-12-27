@@ -325,6 +325,23 @@ def test_without_credentials_the_root_loads_and_says_what_it_needs(digikey, caps
     assert made.avail({"vendor": "digikey", "sku": "ATMEGA328P-PU-ND", "count": 1})["available"] is False
 
 
+def _opened(**item):
+    """What the script answers 'open' with, run the way PartCAD runs it, with nobody logged in."""
+    request = dict(item, parameters={})
+    return runpy.run_path(os.path.join(_HERE, "digikey.py"), {"request": request}, run_name="open")["output"]
+
+
+def test_open_is_digikeys_own_search():
+    assert _opened() == {"url": "https://www.digikey.com"}
+    assert _opened(vendor="digikey", sku="ATMEGA328P-PU-ND") == {
+        "url": "https://www.digikey.com/en/products/result?keywords=ATMEGA328P-PU-ND",
+        "message": "DigiKey's search for ATMEGA328P-PU-ND",
+    }
+    # A manufacturer's number is searched for alike.
+    said = _opened(vendor="Analog Devices", sku="LT1013CN8#PBF")
+    assert said["url"].endswith("/result?keywords=LT1013CN8%23PBF")
+
+
 def test_partcad_runs_it_and_reads_the_answer_from_output():
     result = runpy.run_path(
         os.path.join(_HERE, "digikey.py"), init_globals={"request": {"key": "meta", "parameters": {}}}, run_name="get"
